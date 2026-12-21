@@ -33,12 +33,13 @@
 | --- | --- | --- |
 | `coreml-mac/denoise-scunet-c7c7ba0.mlmodel` | 22908827 | `c7c7ba0145ee2c23c4dfc6ccee3054f829055f2ecdd6286be14aef8828a661b4` |
 | `coreml-mac/denoise-scunet-c7c7ba0.weights` | 35928384 | `87d97c134963b416a999d962b748f09cb86f07fa0f2d2df8e4af22ca7a7e478c` |
+| `coreml-mac/denoise-scunet384-d7007c4.mlmodel` | 13162061 | `d7007c483f29c4a5d020e45004b1d31bc12dc4e19f0f1184f80cc7bba729fee2` |
 | `coreml-mac/subject-768-15b0332.mlmodel` | 2503999 | `15b0332acefb724a03e771c8bf597156d9ec4151a55981239afd0120e776b84f` |
 | `coreml-mac/subject-768-15b0332.weights` | 94384432 | `4ebc85e801c840271d27c908cf3ae610cd89a3a602df36ef0a4fc9aca827d477` |
 | `coreml-mac/sky-320-382cdd2.mlmodel` | 248226 | `382cdd2c1878ae582bb06247dde580872e0620023600e63c512eff75bb14dc34` |
 | `coreml-mac/sky-320-382cdd2.weights` | 87977280 | `432cc9d7de9c19b9c9ba8309af3f120cfa9df5d273263a6269233cc61f60c869` |
 
-- 노이즈 제거: SCUNet `scunet_color_real_psnr.pth`(cszn/SCUNet, Apache-2.0) 를 PyTorch 2.7 → coremltools 9.0 으로 바로 변환, 512 고정. 밀린 창 마스크를 미리 계산한 상수로 둔 것 말고는 원본 그대로. 원본 ONNX 판과 24MP 한 장 차이 최대 0.18/255.
+- 노이즈 제거: SCUNet `scunet_color_real_psnr.pth`(cszn/SCUNet, Apache-2.0) 를 PyTorch 2.7 → coremltools 9.0 으로 바로 변환, 512 고정. 밀린 창 마스크를 미리 계산한 상수로 둔 것 말고는 원본 그대로. 원본 ONNX 판과 24MP 한 장 차이 최대 0.18/255. `denoise-scunet384-d7007c4.mlmodel` 은 같은 변환을 384 고정으로 한 것(Dec 21, 맥 메모리 −36%·시간 같음 — 희망 `docs/perf/2026-12-21-mac-denoise-tiles.md`). 무게는 512 와 바이트까지 같아 `denoise-scunet-c7c7ba0.weights` 를 함께 쓴다.
 - 피사체: 위 `subject/subject-web768v-436da64.onnx` 를 onnx2torch → coremltools 로, 첫 출력(로짓)만. 점검 사진 18장에서 마스크 겹침 0.986–0.9999.
 - 하늘: skyseg(xiongzhu666/Sky-Segmentation-and-Post-processing, MIT — `LICENSE-skyseg.txt`; JianyuanWang/skyseg 에 올린 ONNX `3ba8c6d`) 를 같은 길로, 첫 출력(확률)만, 320 고정. 18장 겹침 0.98–1.0.
 - 변환 스크립트: 희망 저장소 `scripts/coreml-models/`.
